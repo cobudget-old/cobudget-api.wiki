@@ -37,3 +37,5 @@ If someone marks a #6 as refunded, then the status will change to **Cancelled**
 If someone marks a #6 as complete, then it gets a `paid_at` and goes to the complete section (will still have an `archived_at`)
 
 So if the status is “funded” and `archived_at` is not NULL, it can be either 4 or 6 - and the way to distinguish between these two is to check if there’s a `paid_at`
+
+State 1 and 5 should not have any contributions connected to the bucket. For the rest there can be contributions.
