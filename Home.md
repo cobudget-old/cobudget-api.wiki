@@ -20,7 +20,7 @@ Cobudget bucket types
     4. `paid_at` not NULL
     5. legacy buckets - might have `archived_at` 
 5. **Cancelled**
-    1. status - ANY including "refunded"
+    1. 1. status - ANY including "refunded", but not "funded" (see #6 if status is funded)
     2. `archived_at` not NULL
    3. might have any of the other `at`s EXCEPT for `paid_at`
 6. **Cancelled (previously archived)** - legacy funded buckets that got archived
