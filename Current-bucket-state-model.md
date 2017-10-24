@@ -27,7 +27,7 @@ These are the states a bucket can be in:
     * `paid_at` is set.
     * There's no transition out of this state. 
     * `archived_at` can be set or not. If `archived_at` is set, it means the bucket was **Archived** in the old state model.
-* **Cancelled** - The bucked is cancelled. It’s not possible to contribute to it. Any previous contributions has been deleted. It’s less visible on the group page.
+* **Cancelled** - The bucket is cancelled. It’s not possible to contribute to it. Any previous contributions has been deleted. It’s less visible on the group page.
     * `archived_at` is set.
     * `paid_at` is not set.
     * `(status == 'draft') || (status == 'live') || (status == 'refunded')`
