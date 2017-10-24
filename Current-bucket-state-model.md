@@ -49,3 +49,40 @@ These are the states a bucket can be in:
 | Archived | Funded | We're just ignoring `archived_at` since we know it's not cancelled |
 | Cancelled | Cancelled | `paid_at` is null. Old **Archived** buckets that get's cancelled set `status = 'refunded'` |
 
+## A simple way of determining state
+
+We create a bit vector. The elements are `status`, if `archived_at` is set and if `paid_at` is set.
+
+We set the values of `status` to:
+
+| `status` | Decimal value | Binary value |
+| -------- | ------------- | ------------ |
+| `draft` | 0 | 00 |
+| `live` | 1 | 01 |
+| `funded` | 2 | 10 |
+| `refunded` | 3 | 11 |
+
+For `archived_at` and `paid_at` we define a value of 1 if it's set and 0 if it's not set.
+
+We define the bit-vector: <`status` 2 bits><`archived_at` 1 bit><`paid_at` 1 bit>. 4 bits in total giving it values between 0 and 15.
+
+The states then become:
+
+| Decimal vector value | Binary vector value | State | Comment | 
+| -------------------- | ------------------- | ----- | ------- |
+| 0 | 0000 | Idea | |
+| 1 | 0001 | _Illegal_ | `paid_at` shouldn't be set if `status == 'draft'` |
+| 2 | 0010 | Cancelled |  |
+| 3 | 0011 | _Illegal_ | `paid_at` shouldn't be set if `status == 'draft'` |
+| 4 | 0100 | Funding | |
+| 5 | 0101 | _Illegal_ | ´paid_at` shouldn't be set when `status == 'live'` |
+| 6 | 0110 | Cancelled | |
+| 7 | 0111 | _Illegal_ | ´paid_at` shouldn't be set when `status == 'live'` |
+| 8 | 1000 | Funded | Ignoring `archived_at` |
+| 9 | 1001 | Completed | Ignoring `archived_at` |
+| 10 | 1010 | Funded | Ignoring `archived_at` |
+| 11 | 1011 | Completed | Ignoring `archived_at` |
+| 12 | 1100 | _Illegal_ | `archived_at` should be set when `status == 'refunded'` |
+| 13 | 1101 | _Illegal_ | `paid_at` should not be set when `status == 'refunded'` |
+| 14 | 1110 | Cancelled | |
+| 15 | 1111 | _Illegal_ | `paid_at` should not be set when `status == 'refunded'` |
