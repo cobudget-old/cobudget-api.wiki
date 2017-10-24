@@ -10,10 +10,12 @@ These are the states a bucket can be in:
     * `status == 'draft'` 
     * `archived_at` not set.
     * It can transition to **Funding** or **Cancelled**.
+    * No contributions should exist.
 * **Funding** - People can start contributing to the bucket. The bucket is not yet fully funded and not cancelled.
     * `status == 'live'`
     * `archived_at` not set.
     * It can transition to **Funded** or **Cancelled**.
+    * Contributions can exist.
 	* `target` is now fixed and can’t be changed.
 	* If a `contribution` is added that makes the sum of contribution go over `target`, it will be adjusted down. Thus no buckets should have contributions that are over `target`. This is an invariant.
 	* If a contribution is added that makes the sum of contributions equal to `target` the `status` get set to `funded`
@@ -21,17 +23,20 @@ These are the states a bucket can be in:
     * `status == 'funded'`
     * `paid_at` not set.
     * It can transition to **Completed** or **Cancelled**.
+    * Contributions can exist.
     * `archived_at` can be set or not. If `archived_at` is set, it means the bucket was **Archived** in the old state model.
 * **Completed** - The bucket is funded and the money has been paid. It's less visible on the group page.
     * `status == 'funded'`
     * `paid_at` is set.
-    * There's no transition out of this state. 
+    * There's no transition out of this state.
+    * Contributions can exist.
     * `archived_at` can be set or not. If `archived_at` is set, it means the bucket was **Archived** in the old state model.
 * **Cancelled** - The bucket is cancelled. It’s not possible to contribute to it. Any previous contributions has been deleted. It’s less visible on the group page.
     * `archived_at` is set.
     * `paid_at` is not set.
     * `(status == 'draft') || (status == 'live') || (status == 'refunded')`
     * There's no transition out of this state. 
+    * No contributions should exist.
 
 
 ## The change from the old state model to the new state model
