@@ -17,7 +17,12 @@ These are the states a bucket can be in:
 	* `target` is now fixed and can’t be changed.
 	* If a `contribution` is added that makes the sum of contribution go over `target`, it will be adjusted down. Thus no buckets should have contributions that are over `target`. This is an invariant.
 	* If a contribution is added that makes the sum of contributions equal to `target` the `status` get set to `funded`
-
+* **Funded** - The bucket is fully funded. It’s not completed and it's not cancelled.
+    * `status == 'funded'`
+    * `archived_at` not set.
+    * `paid_at` not set.
+    * It can transition to **Completed** or **Cancelled**.
+    
 
 ## The pre-2017 model
 
