@@ -8,12 +8,16 @@ These are the states a bucket can be in:
 
 * **Idea** - New bucket. Only used for discussion at this point. The target is not fixed yet.
     * `status == 'draft'` 
+    * `archived_at` not set.
     * It can transition to **Funding** or **Cancelled**.
 * **Funding** - People can start contributing to the bucket. The bucket is not yet fully funded and not cancelled.
 	* `target` is now fixed and can’t be changed.
 	* If a `contribution` is added that makes the sum of contribution go over `target`, it will be adjusted down. Thus no buckets should have contributions that are over `target`. This is an invariant.
 	* If a contribution is added that makes the sum of contributions equal to `target` the `status` get set to `funded`
+    * `status == 'live'`
+    * `arcived_at` not set.
     * It can transition to **Funded** or **Cancelled**.
+
 
 ## The pre-2017 model
 
