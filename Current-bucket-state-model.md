@@ -1,5 +1,20 @@
 # The bucket state model at October 2017
 
+The purpose of these changes was to make it clear how much money was needed to be available in the group. To do that it was necessary to add information about whether the money contributed to a bucket was paid out or not.
+
+The changes was done in way that did not require changes to all bucket records in the database.
+
+These are the states a bucket can be in:
+
+* **Idea** - New bucket. Only used for discussion at this point. The target is not fixed yet.
+    * `status == 'draft'` 
+    * It can transition to **Funding** or **Cancelled**.
+* **Funding** - People can start contributing to the bucket. The bucket is not yet fully funded and not cancelled.
+	* `target` is now fixed and can’t be changed.
+	* If a `contribution` is added that makes the sum of contribution go over `target`, it will be adjusted down. Thus no buckets should have contributions that are over `target`. This is an invariant.
+	* If a contribution is added that makes the sum of contributions equal to `target` the `status` get set to `funded`
+    * It can transition to **Funded** or **Cancelled**.
+
 ## The pre-2017 model
 
 These are the states a bucket could be in:
