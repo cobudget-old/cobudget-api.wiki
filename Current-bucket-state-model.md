@@ -22,7 +22,7 @@ These are the states a bucket can be in:
     * `archived_at` not set.
     * `paid_at` not set.
     * It can transition to **Completed** or **Cancelled**.
-* **Completed - The bucket is funded and the money has been paid. It's less visible on the group page.
+* **Completed** - The bucket is funded and the money has been paid. It's less visible on the group page.
     * `status == 'funded'`
     * `paid_at` is set.
     * There's no transition out of this state. 
